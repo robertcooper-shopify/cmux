@@ -3280,12 +3280,9 @@ final class BrowserDeveloperToolsVisibilityPersistenceTests: XCTestCase {
             defer: false
         )
         inspectorWindow.title = "Web Inspector — example.com"
-        let frontendWebView = WKInspectorProbeWebView(
-            frame: inspectorWindow.contentView?.bounds ?? .zero,
-            configuration: WKWebViewConfiguration()
+        inspectorWindow.contentView?.addSubview(
+            WKInspectorProbeView(frame: inspectorWindow.contentView?.bounds ?? .zero)
         )
-        inspectorWindow.contentView?.addSubview(frontendWebView)
-        inspector.setFrontendWebView(frontendWebView)
         defer { closeWindow(inspectorWindow) }
 
         inspectorWindow.makeKeyAndOrderFront(nil)
